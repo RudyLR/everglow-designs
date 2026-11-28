@@ -821,3 +821,592 @@ margin: 28px 0 16px;
         transition: none;
     }
 }
+
+.founder-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: 4rem 0 7rem;
+}
+
+.founder-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.founder-content h2 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  margin: 1rem 0 2rem;
+}
+
+.founder-content p:not(.eyebrow) {
+  max-width: 36rem;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .founder-section {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3rem 0 5rem;
+  }
+}
+
+/* ABOUT PAGE REFINEMENTS */
+
+.about-hero {
+    padding: 5rem 0 3rem;
+}
+
+.about-hero h1 {
+    max-width: 950px;
+    line-height: 0.98;
+}
+
+.about-hero + .about {
+    padding-top: 4rem;
+    padding-bottom: 5rem;
+}
+
+/* ABOUT PAGE ALIGNMENT */
+
+.about-hero {
+    padding-left: clamp(24px, 5vw, 80px);
+    padding-right: clamp(24px, 5vw, 80px);
+}
+
+/* ABOUT PAGE — MOBILE REFINEMENTS */
+
+@media (max-width: 768px) {
+    .about-hero {
+        padding: 4rem 24px 2rem;
+    }
+
+    .about-hero + .about {
+        display: block;
+        padding: 3rem 24px 4rem;
+    }
+
+    .about-hero + .about .about-copy {
+        width: 100%;
+        max-width: 36rem;
+        margin: 2rem 0 0;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .founder-section {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 0 4rem;
+    }
+
+    .founder-content {
+        padding: 3rem 24px 0;
+    }
+
+    .founder-image img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+    }
+}
+
+/* =========================================
+   EVERGLOW / PROJECT CASE STUDY
+   ========================================= */
+
+.case-study {
+  width: 100%;
+}
+
+.case-study-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: start;
+  padding: clamp(4rem, 9vw, 9rem) 5%;
+}
+
+.case-study-intro h2 {
+  font-size: clamp(2.5rem, 5.5vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  margin: 1.5rem 0 0;
+}
+
+.case-study-intro > div:last-child {
+  max-width: 34rem;
+  padding-top: 2rem;
+}
+
+.case-study-intro > div:last-child p {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.7;
+  margin: 0 0 1.5rem;
+}
+
+.case-study-image {
+  margin: 0;
+  padding: 0 5%;
+}
+
+.case-study-image img {
+  display: block;
+  width: 100%;
+  max-height: 850px;
+  object-fit: cover;
+}
+
+.case-study-image figcaption {
+  padding-top: 0.85rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.case-study-ending {
+  padding: clamp(5rem, 12vw, 12rem) 5%;
+}
+
+.case-study-ending h2 {
+  font-size: clamp(3.5rem, 9vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  margin: 2rem 0 4rem;
+}
+
+.case-study-ending .contact-link {
+  display: inline-block;
+}
+
+/* Responsive case study */
+
+@media (max-width: 768px) {
+  .case-study-intro {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 4rem 4%;
+  }
+
+  .case-study-intro > div:last-child {
+    padding-top: 0;
+  }
+
+  .case-study-image {
+    padding: 0 4%;
+  }
+
+  .case-study-ending {
+    padding: 6rem 4%;
+  }
+
+  .case-study-ending h2 {
+    font-size: clamp(3rem, 12vw, 5rem);
+  }
+}
+
+/* Clickable portfolio project */
+
+.project-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-link h2 {
+  transition: color 0.2s ease;
+}
+
+.project-link:hover h2,
+.project-link:focus-visible h2 {
+  color: var(--color-accent);
+}
+
+.project-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 6px;
+}
+@media (max-width: 768px) {
+    .case-study-ending {
+        padding-top: 3rem;
+    }
+
+    .case-study-ending h2 {
+        font-size: clamp(2.5rem, 9vw, 4rem);
+        line-height: 0.95;
+        overflow-wrap: break-word;
+    }
+}
+
+/* START A PROJECT — FORM */
+
+.project-fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
+.project-fieldset legend {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.inquiry-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+    margin-bottom: 40px;
+}
+
+.inquiry-field {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.inquiry-field:last-child {
+    grid-column: 1 / -1;
+}
+
+.inquiry-field label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.inquiry-field input,
+.inquiry-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    border: 1px solid #999;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.inquiry-field textarea {
+    resize: vertical;
+    min-height: 160px;
+}
+
+.inquiry-field input:focus-visible,
+.inquiry-field textarea:focus-visible,
+.project-options button:focus-visible,
+.inquiry-link:focus-visible {
+    outline: 2px solid #146f70;
+    outline-offset: 4px;
+}
+
+#inquiry-submit {
+    cursor: pointer;
+    font: inherit;
+}
+
+#inquiry-submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#form-status {
+    margin-top: 24px;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .inquiry-fields {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 40px;
+    }
+}
+/* EVERGLOW — FORM SUBMIT BUTTON */
+
+#inquiry-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    padding: 16px 0;
+    border: 0;
+    border-bottom: 2px solid currentColor;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    appearance: none;
+    color: var(--color-accent);
+    font-family: inherit;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 500;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+#inquiry-submit:hover {
+    opacity: 0.65;
+}
+
+#inquiry-submit:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #inquiry-submit {
+        transition: none;
+    }
+}
+
+/* ==================================
+   PHOTOGRAPHY / SELECTED FRAMES
+================================== */
+
+.photography-gallery {
+  padding: 40px 6% 70px;
+}
+
+.gallery-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 30px;
+  margin-bottom: 48px;
+}
+
+.gallery-heading > p:last-child {
+  max-width: 360px;
+  line-height: 1.6;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 70px 28px;
+}
+
+.photo-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: filter 0.4s ease;
+}
+
+.photo-wide {
+  grid-column: 1 / -1;
+}
+
+.photo-item img:hover {
+  filter: brightness(0.9);
+}
+
+.photo-item figcaption {
+  padding-top: 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .photography-gallery {
+    padding: 30px 5% 80px;
+  }
+
+  .gallery-heading {
+    display: block;
+    margin-bottom: 32px;
+  }
+
+  .photo-grid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .photo-wide {
+    grid-column: auto;
+  }
+
+  .photo-item img,
+  .photo-wide img {
+    height: auto;
+    max-height: 650px;
+    object-fit: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-item img {
+    transition: none;
+  }
+}
+/* ========================================
+   PHOTOGRAPHY LIGHTBOX
+======================================== */
+
+.photo-trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.photo-trigger:focus-visible {
+    outline: 2px solid #246b68;
+    outline-offset: 6px;
+}
+
+.photo-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 60px 80px;
+    border: 0;
+    box-sizing: border-box;
+    background: #171918;
+    color: #f3f1ed;
+}
+
+.photo-lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-lightbox::backdrop {
+    background: #171918;
+}
+
+.photo-lightbox figure {
+    margin: 0;
+    max-width: 100%;
+    text-align: center;
+}
+
+.lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.lightbox-caption {
+    margin-top: 20px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    background: transparent;
+    border: 0;
+    color: #f3f1ed;
+    font-size: 32px;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.lightbox-close {
+    top: 20px;
+    right: 24px;
+}
+
+.lightbox-prev {
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-next {
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    color: #8bc5be;
+}
+
+.photo-lightbox button:focus-visible {
+    outline: 2px solid #8bc5be;
+    outline-offset: 4px;
+}
+
+/* Mobile Lightbox */
+
+@media (max-width: 768px) {
+    .photo-lightbox {
+        padding: 60px 20px 100px;
+    }
+
+    .lightbox-image {
+        max-height: 70vh;
+    }
+
+    .lightbox-prev {
+        top: auto;
+        bottom: 24px;
+        left: 25%;
+        transform: none;
+    }
+
+    .lightbox-next {
+        top: auto;
+        bottom: 24px;
+        right: 25%;
+        transform: none;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .photo-lightbox button,
+    .photo-trigger img {
+        transition: none;
+    }
+}
+/* Small Screen Lightbox Adjustment */
+
+@media (max-width: 375px) {
+    .photo-lightbox {
+        padding-top: 80px;
+    }
+
+    .lightbox-image {
+        max-height: calc(100vh - 220px);
+    }
+}

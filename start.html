@@ -1,113 +1,178 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Let's Make It | Everglow Designs</title>
+    <title>Start a Project | Everglow Designs</title>
+
+<meta name="description" content="Have a project in mind? Work with Everglow Designs on brand identity, graphic design, photography, and visual storytelling.">
+
+<meta name="keywords" content="Everglow Designs, Denver graphic designer, creative studio, branding, photography, design services, project inquiry">
+
     <link rel="stylesheet" href="css/style.css">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
-<script src="js/script.js" defer></script>
+    <script src="js/script.js" defer></script>
 </head>
+
 <body>
-   <header class="site-header">
-    <a class="brand" href="index.html">Everglow Designs</a>
+    <header class="site-header">
+        <a class="brand" href="index.html">Everglow Designs</a>
 
-    <nav class="site-nav" id="mobile-nav" aria-label="Primary navigation">
-       <a href="work.html">Work</a>
-<a href="index.html#about">About</a>
-<a href="start.html" aria-current="page">Start a Project</a>
-    </nav>
+        <nav class="site-nav" id="mobile-nav" aria-label="Primary navigation">
+            <a href="work.html">Work</a>
+            <a href="about.html">About</a>
+            <a href="start.html" aria-current="page">Start a Project</a>
+        </nav>
 
-    <button class="menu-toggle" type="button"
-        aria-expanded="false" aria-controls="mobile-nav">
-        Menu
-    </button>
-</header>
+        <button class="menu-toggle" type="button"
+                aria-expanded="false"
+                aria-controls="mobile-nav">
+            Menu
+        </button>
+    </header>
 
-<main>
-    <section class="hero">
-        <p class="eyebrow">Everglow Designs / Start Something</p>
+    <main>
+        <section class="hero">
+            <p class="eyebrow">Everglow Designs / Start Something</p>
+            <h1>Got an Idea?<br>Let's Make It Real.</h1>
+        </section>
 
-        <h1>Got an Idea?<br>Let's Make It Real.</h1>
-    </section>
-    <section class="project-inquiry">
+        <section class="project-inquiry">
+            <p class="eyebrow">The First Step</p>
 
-    <p class="eyebrow">The First Step</p>
+            <h2 class="inquiry-heading">
+                WHAT ARE WE<br>CREATING?
+            </h2>
 
-    <h2 class="inquiry-heading">
-        WHAT ARE WE<br>
-        CREATING?
-    </h2>
+            <p class="inquiry-copy">
+                Every good idea starts somewhere. Whether you have
+                everything figured out or just a thought worth exploring,
+                let's see what we can make together.
+            </p>
 
-    <p class="inquiry-copy">
-        Every good idea starts somewhere. Whether you have
-        everything figured out or just a thought worth exploring,
-        let's see what we can make together.
-    </p>
+            <form id="project-form"
+                  action="https://formspree.io/f/mvkkeznw"
+                  method="POST">
 
-    <div class="project-options">
-        <button type="button">01 — Brand Identity</button>
-        <button type="button">02 — Graphic Design</button>
-        <button type="button">03 — Photography</button>
-        <button type="button">04 — Something Else</button>
-    </div>
-    <a href="#" class="inquiry-link" id="inquiry-link">
-    Tell Me About It. →
-</a>
-</section>
-</main> 
-<footer class="site-footer">
-    <p>
-        Everglow Designs<br>
-        Denver, Colorado
-    </p>
+                <fieldset class="project-fieldset">
+                    <legend>Choose your project type</legend>
 
-    <p>© 2026</p>
-</footer>
-<script>
+                    <div class="project-options">
+                        <button type="button" data-project="Brand Identity"
+                                aria-pressed="false">01 — Brand Identity</button>
+                        <button type="button" data-project="Graphic Design"
+                                aria-pressed="false">02 — Graphic Design</button>
+                        <button type="button" data-project="Photography"
+                                aria-pressed="false">03 — Photography</button>
+                        <button type="button" data-project="Something Else"
+                                aria-pressed="false">04 — Something Else</button>
+                    </div>
+                </fieldset>
 
+                <input type="hidden" name="project_type"
+                       id="project-type" value="Not specified">
 
-    const projectButtons = document.querySelectorAll(".project-options button");
+                <div class="inquiry-fields">
+                    <div class="inquiry-field">
+                        <label for="client-name">YOUR NAME *</label>
+                        <input type="text" id="client-name"
+                               name="name" autocomplete="name"
+                               maxlength="120" required>
+                    </div>
 
-    projectButtons.forEach((button) => {
-        button.setAttribute("aria-pressed", "false");
+                    <div class="inquiry-field">
+                        <label for="client-email">EMAIL ADDRESS *</label>
+                        <input type="email" id="client-email"
+                               name="email" autocomplete="email"
+                               maxlength="254" required>
+                    </div>
 
-        button.addEventListener("click", () => {
-            projectButtons.forEach((item) => {
-                item.classList.remove("is-selected");
-                item.setAttribute("aria-pressed", "false");
+                    <div class="inquiry-field">
+                        <label for="project-details">TELL ME ABOUT YOUR IDEA *</label>
+                        <textarea id="project-details"
+                                  name="project_details"
+                                  rows="6" maxlength="5000"
+                                  placeholder="The idea, the vision, the details. Start wherever you want."
+                                  required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="inquiry-link" id="inquiry-submit">
+                    Tell Me About It. &rarr;
+                </button>
+
+                <p id="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Everglow Designs<br>Denver, Colorado</p>
+        <p>© 2026</p>
+    </footer>
+
+    <script>
+        const projectButtons = document.querySelectorAll(
+            ".project-options button"
+        );
+        const projectTypeInput = document.querySelector("#project-type");
+        const projectForm = document.querySelector("#project-form");
+        const submitButton = document.querySelector("#inquiry-submit");
+        const formStatus = document.querySelector("#form-status");
+
+        projectButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                projectButtons.forEach((item) => {
+                    item.classList.remove("is-selected");
+                    item.setAttribute("aria-pressed", "false");
+                });
+
+                button.classList.add("is-selected");
+                button.setAttribute("aria-pressed", "true");
+                projectTypeInput.value = button.dataset.project;
             });
-
-            button.classList.add("is-selected");
-            button.setAttribute("aria-pressed", "true");
         });
-    });
-    const inquiryLink = document.querySelector("#inquiry-link");
 
-inquiryLink.addEventListener("click", (event) => {
-    event.preventDefault();
+        projectForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
 
-    const selectedButton = document.querySelector(
-        ".project-options button.is-selected"
-    );
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending...";
+            formStatus.textContent = "";
 
-    const projectType = selectedButton
-        ? selectedButton.textContent.trim().replace(/^\d+\s*—\s*/, "")
-        : "New Project";
+            try {
+                const response = await fetch(projectForm.action, {
+                    method: "POST",
+                    body: new FormData(projectForm),
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                });
 
-    const subject = encodeURIComponent(
-        "Everglow Designs Inquiry — " + projectType
-    );
+                if (!response.ok) {
+                    throw new Error("Submission failed");
+                }
 
-    const body = encodeURIComponent(
-        "Hey Everglow,\n\nI have an idea I'd like to discuss.\n\n" +
-        "Here's a little about my project:\n\n"
-    );
+                formStatus.textContent =
+                    "Message received. Thanks for reaching out. I'll be in touch.";
 
-    window.location.href =
-        "mailto:everglowdesignllc@gmail.com?subject=" +
-        subject + "&body=" + body;
-});
-</script>
+                projectForm.reset();
+                projectTypeInput.value = "Not specified";
+
+                projectButtons.forEach((button) => {
+                    button.classList.remove("is-selected");
+                    button.setAttribute("aria-pressed", "false");
+                });
+
+            } catch (error) {
+                formStatus.textContent =
+                    "Something went wrong. Please try again in a moment.";
+            } finally {
+                submitButton.disabled = false;
+                submitButton.innerHTML = "Tell Me About It. &rarr;";
+            }
+        });
+    </script>
 </body>
 </html>
